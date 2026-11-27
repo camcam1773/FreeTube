@@ -2872,7 +2872,7 @@ async function performFirstLoad() {
   }
 
   const initialLoadDelayMs = props.delayLoadUntilUnix - Date.now()
-  if (initialLoadDelayMs > 0 && (props.format === 'legacy' || props.manifestMimeType !== MANIFEST_TYPE_SABR)) {
+  if (initialLoadDelayMs > 0) {
     showToast(
       ({ remainingMs }) => {
         // `+value` converts string back to float

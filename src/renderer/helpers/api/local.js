@@ -854,7 +854,7 @@ export async function getLocalVideoInfo(id) {
   const info = new YT.VideoInfo([playerResponse, nextResponse], htmlExtracts.session.actions, cpn)
 
   // Some time would be used for parsing and maybe additional requests so end time should be calculated sooner to reduce actual waiting time
-  // Legacy format requires this
+  // Both the legacy and SABR players use this to wait out a preroll ad before loading
   const adEndTimeUnixMs = responseTime + totalAdTimeMilliseconds
 
   let { clientName, clientVersion, osName, osVersion } = context.client
